@@ -354,22 +354,29 @@
     margin-inline: var(--liquid-padding) !important;
   }
 
-  /* --- Window bottom padding (same trick as vertical tabs) --- */
+  /* --- Unified content + sidebar frame ---
+     Applying outer margins, bottom rounding, and shadow to #browser keeps
+     the frame aligned with #nav-bar whether a sidebar (built-in or extension
+     like Sidebery) is open on the left, open on the right, or closed, and
+     regardless of whether sidebar-main is visible. */
   #browser {
-    padding-bottom: 2px !important;
+    margin: 0 var(--liquid-padding) var(--liquid-padding) var(--liquid-padding) !important;
+    padding: 0 !important;
+    border-radius: 0 0 var(--liquid-radius) var(--liquid-radius) !important;
+    overflow: hidden !important;
+    box-shadow: var(--liquid-shadow) !important;
   }
 
-  /* --- Sidebar icon strip: layout + background --- */
+  /* --- Sidebar icon strip: background only (outer framing handled by #browser) --- */
   sidebar-main {
-    margin-inline-start: 8px !important;
-    margin-bottom: calc(var(--liquid-padding) - 2px) !important;
-    border-radius: 0 0 0 var(--liquid-radius) !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
     background: light-dark(rgba(255, 255, 255, 0.35), rgba(0, 0, 0, 0.12)) !important;
   }
 
-  /* --- Sidebar panels (bookmarks, history, etc.): flush, no frills --- */
+  /* --- Sidebar panels (bookmarks, history, extensions): flush inside #browser --- */
   #sidebar-box {
-    margin: 0 0 calc(var(--liquid-padding) - 2px) 0 !important;
+    margin: 0 !important;
     padding: 0 !important;
   }
 
@@ -384,14 +391,14 @@
     margin: 0 !important;
   }
 
-  /* Style splitter handles to blend with sidebar */
+  /* Style splitter handles to blend with sidebar (flush inside #browser) */
   #sidebar-splitter,
   #sidebar-launcher-splitter {
     border: none !important;
     width: 4px !important;
     min-width: 4px !important;
     background: light-dark(rgba(255, 255, 255, 0.35), rgba(0, 0, 0, 0.12)) !important;
-    margin-bottom: calc(var(--liquid-padding) - 2px) !important;
+    margin: 0 !important;
   }
 
   /* Restore blue resize highlight on hover/drag */
@@ -407,18 +414,18 @@
     overflow: hidden !important;
   }
 
-  /* --- Content area: rounded bottom corners + side/bottom margin + shadow --- */
+  /* --- Content area: flush inside #browser (outer framing handled by #browser) --- */
   .browserContainer {
     position: relative !important;
-    margin: 0 var(--liquid-padding) calc(var(--liquid-padding) - 2px) var(--liquid-padding) !important;
-    border-radius: 0 0 var(--liquid-radius) var(--liquid-radius) !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
     overflow: hidden !important;
-    box-shadow: var(--liquid-shadow) !important;
-    transition: margin-left 0.25s ease, border-radius 0.25s ease !important;
+    box-shadow: none !important;
   }
 
-  /* Hide the shared outline (top edge creates a visible line across the padding) */
-  .browserContainer::after {
+  /* Hide shared outlines on content and sidebar (top edge creates a visible seam under #nav-bar) */
+  .browserContainer::after,
+  .sidebar-browser-stack::after {
     display: none !important;
   }
 
@@ -479,14 +486,6 @@
       border-inline-color: color-mix(in srgb, var(--tab-group-color) 25%, transparent) !important;
     }
   }
-}
-
-/* ============================================
-   Horizontal tabs + sidebar visible: flush web frame
-   ============================================ */
-:root:not([windowtype="Toolkit:PictureInPicture"], [inDOMFullscreen]):not(:has(sidebar-main #tabbrowser-tabs)):has(#sidebar-main:not([hidden])) .browserContainer {
-  margin-left: 0 !important;
-  border-bottom-left-radius: 0 !important;
 }
 
 /* ============================================
